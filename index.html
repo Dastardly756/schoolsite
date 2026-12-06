@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SchoolSite — Конструктор сайтов для школьных проектов</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">School<span>Site</span></div>
+    <p class="subtitle">Бесплатный конструктор сайтов-визиток для защиты проектов</p>
+  </header>
+
+  <main class="workspace">
+    <!-- ЛЕВАЯ ПАНЕЛЬ: УПРАВЛЕНИЕ -->
+    <section class="editor-panel">
+      <h2>1. Выберите тему оформления</h2>
+      <div class="theme-switcher">
+        <button type="button" class="theme-btn active" data-theme="blue">Наука и IT</button>
+        <button type="button" class="theme-btn" data-theme="classic">Классика</button>
+        <button type="button" class="theme-btn" data-theme="green">Экология</button>
+      </div>
+
+      <h2>2. Заполните данные проекта</h2>
+      <form id="project-form">
+        <label>Название проекта
+          <input type="text" id="in-title" value="Разработка приложений и сервисов">
+        </label>
+
+        <div class="row-2">
+          <label>Автор (ФИ, класс)
+            <input type="text" id="in-author" value="Абрамов Лев, 10 «А» класс">
+          </label>
+          <label>Руководитель проекта
+            <input type="text" id="in-teacher" value="Попова Анна Михайловна">
+          </label>
+        </div>
+
+        <label>Учебное заведение и год
+          <input type="text" id="in-school" value="МБОУ СОШ с УИОП № 52 г. Кирова, 2026">
+        </label>
+
+        <label>Актуальность
+          <textarea id="in-actuality" rows="3">Цифровые сервисы стали ключевой инфраструктурой для повседневной жизни и учебы, позволяя решать реальные задачи пользователей в один клик.</textarea>
+        </label>
+
+        <label>Цель проекта
+          <textarea id="in-goal" rows="2">Изучить этапы разработки программных продуктов и создать удобный веб-сервис для школьников.</textarea>
+        </label>
+
+        <label>Задачи (каждая с новой строки)
+          <textarea id="in-tasks" rows="3">Изучить классификацию современных приложений
+Освоить стек технологий HTML, CSS и JavaScript
+Спроектировать интерфейс и опубликовать сайт</textarea>
+        </label>
+
+        <label>Вывод (Заключение)
+          <textarea id="in-conclusion" rows="2">Все поставленные задачи выполнены, создан рабочий инструмент для подготовки к защите школьных проектов.</textarea>
+        </label>
+
+        <h2>3. Мини-викторина для защиты</h2>
+        <label>Вопрос для зрителей
+          <input type="text" id="in-quiz-q" value="Какой язык отвечает за интерактивность веб-страницы?">
+        </label>
+        <div class="row-2">
+          <label>Вариант 1
+            <input type="text" id="in-quiz-a1" value="HTML5">
+          </label>
+          <label>Вариант 2
+            <input type="text" id="in-quiz-a2" value="JavaScript">
+          </label>
+        </div>
+        <label>Правильный вариант
+          <select id="in-quiz-correct">
+            <option value="1">Вариант 1</option>
+            <option value="2" selected>Вариант 2</option>
+          </select>
+        </label>
+      </form>
+
+      <button type="button" id="download-btn" class="download-btn">
+        ⬇ Скачать готовый сайт (index.html)
+      </button>
+    </section>
+
+    <!-- ПРАВАЯ ПАНЕЛЬ: ЖИВОЙ ПРЕДПРОСМОТР -->
+    <section class="preview-panel">
+      <div class="preview-bar">
+        <span>Живой предпросмотр (Live Preview)</span>
+        <span class="badge">Автообновление</span>
+      </div>
+
+      <div id="preview-canvas" class="site-preview theme-blue">
+        <div class="p-hero">
+          <div class="p-school" id="out-school">МБОУ СОШ с УИОП № 52 г. Кирова, 2026</div>
+          <h1 id="out-title">Разработка приложений и сервисов</h1>
+          <div class="p-meta">
+            <span><strong>Выполнил:</strong> <span id="out-author">Абрамов Лев, 10 «А» класс</span></span>
+            <span><strong>Руководитель:</strong> <span id="out-teacher">Попова Анна Михайловна</span></span>
+          </div>
+        </div>
+
+        <div class="p-body">
+          <div class="p-card">
+            <h3>Актуальность</h3>
+            <p id="out-actuality"></p>
+          </div>
+
+          <div class="p-card">
+            <h3>Цель работы</h3>
+            <p id="out-goal"></p>
+          </div>
+
+          <div class="p-card">
+            <h3>Задачи исследования</h3>
+            <ul id="out-tasks"></ul>
+          </div>
+
+          <div class="p-card p-quiz">
+            <h3>Проверь себя: мини-викторина</h3>
+            <p class="q-text" id="out-quiz-q"></p>
+            <div class="q-buttons">
+              <button type="button" class="q-opt" id="out-quiz-a1" data-ans="1"></button>
+              <button type="button" class="q-opt" id="out-quiz-a2" data-ans="2"></button>
+            </div>
+            <div id="quiz-feedback" class="q-feedback"></div>
+          </div>
+
+          <div class="p-card">
+            <h3>Заключение</h3>
+            <p id="out-conclusion"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

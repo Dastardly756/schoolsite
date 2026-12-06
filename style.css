@@ -1,0 +1,282 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  background: #f1f5f9;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.topbar {
+  background: #0f172a;
+  color: #fff;
+  padding: 14px 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.logo {
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.logo span {
+  color: #38bdf8;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: #94a3b8;
+}
+
+/* Двухколоночный интерфейс (Split-Screen) */
+.workspace {
+  display: grid;
+  grid-template-columns: 440px 1fr;
+  gap: 20px;
+  padding: 20px;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.editor-panel {
+  background: #fff;
+  padding: 20px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+.editor-panel h2 {
+  font-size: 15px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  color: #475569;
+  margin: 18px 0 10px;
+}
+
+.editor-panel h2:first-child {
+  margin-top: 0;
+}
+
+.theme-switcher {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+}
+
+.theme-btn {
+  padding: 8px 6px;
+  border: 2px solid #e2e8f0;
+  background: #f8fafc;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 13px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.theme-btn.active {
+  border-color: #2563eb;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 600;
+  color: #334155;
+  margin-bottom: 10px;
+}
+
+input, textarea, select {
+  width: 100%;
+  margin-top: 4px;
+  padding: 8px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 14px;
+}
+
+input:focus, textarea:focus, select:focus {
+  outline: none;
+  border-color: #2563eb;
+}
+
+.row-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.download-btn {
+  width: 100%;
+  margin-top: 14px;
+  padding: 13px;
+  background: #2563eb;
+  color: #fff;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.download-btn:hover {
+  background: #1d4ed8;
+}
+
+/* Правая панель предпросмотра */
+.preview-panel {
+  background: #e2e8f0;
+  border-radius: 12px;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+}
+
+.preview-bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 12px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #475569;
+}
+
+.badge {
+  background: #dcfce7;
+  color: #166534;
+  padding: 2px 10px;
+  border-radius: 20px;
+  font-size: 12px;
+}
+
+/* Темы внутри макета сайта */
+.site-preview {
+  --accent: #2563eb;
+  --hero-bg: linear-gradient(135deg, #1e3a8a, #2563eb);
+  --page-bg: #f8fafc;
+  background: var(--page-bg);
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+}
+
+.site-preview.theme-classic {
+  --accent: #7c2d12;
+  --hero-bg: linear-gradient(135deg, #292524, #57534e);
+  --page-bg: #fafaf9;
+}
+
+.site-preview.theme-green {
+  --accent: #059669;
+  --hero-bg: linear-gradient(135deg, #064e3b, #059669);
+  --page-bg: #f0fdf4;
+}
+
+.p-hero {
+  background: var(--hero-bg);
+  color: #fff;
+  padding: 32px 28px;
+}
+
+.p-school {
+  font-size: 13px;
+  opacity: 0.85;
+  margin-bottom: 8px;
+}
+
+.p-hero h1 {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+.p-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  font-size: 14px;
+  opacity: 0.95;
+}
+
+.p-body {
+  padding: 24px 28px;
+  display: grid;
+  gap: 16px;
+}
+
+.p-card {
+  background: #fff;
+  padding: 18px 20px;
+  border-radius: 10px;
+  border-left: 4px solid var(--accent);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.p-card h3 {
+  color: var(--accent);
+  font-size: 17px;
+  margin-bottom: 8px;
+}
+
+.p-card ul {
+  padding-left: 20px;
+}
+
+.p-card li {
+  margin-bottom: 4px;
+}
+
+.q-text {
+  font-weight: 600;
+  margin-bottom: 12px;
+}
+
+.q-buttons {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.q-opt {
+  padding: 8px 16px;
+  border: 2px solid var(--accent);
+  background: #fff;
+  color: var(--accent);
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.q-opt:hover {
+  background: var(--accent);
+  color: #fff;
+}
+
+.q-feedback {
+  margin-top: 10px;
+  font-weight: 700;
+  font-size: 14px;
+}
+
+/* Адаптация под мобильные экраны */
+@media (max-width: 900px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+  .row-2 {
+    grid-template-columns: 1fr;
+  }
+}
